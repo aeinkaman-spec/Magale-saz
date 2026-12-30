@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>مجله‌ساز | دنیای نوشته‌ها</title>
+<style>
+:root{--ink:#20312d;--green:#173b35;--mint:#e8f1e9;--paper:#fffdf6;--gold:#d6a84f;--line:#d8d2c4;--muted:#6c756e}
+*{box-sizing:border-box}body{margin:0;background:#eee9dd;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:var(--green);color:#fff;padding:22px 5vw 16px;border-bottom:5px solid var(--gold)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand h1{margin:0;font-size:clamp(27px,4vw,42px);letter-spacing:-1px}.brand small{color:#d8e6dc}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}nav button{border:1px solid #ffffff55;background:transparent;color:white;padding:8px 15px;border-radius:7px;font:inherit;cursor:pointer}nav button.active,nav button:hover{background:var(--gold);color:#172a25;border-color:var(--gold)}
+main{max-width:1100px;margin:25px auto;padding:0 16px}.page{display:none}.page.active{display:block}
+.paper{background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 20px #44351a12;padding:clamp(17px,3vw,30px);margin-bottom:20px}
+.kicker{font-size:12px;color:#8a6b2f;letter-spacing:1px;font-weight:bold}.headline{font-family:Georgia,Tahoma,serif;font-size:clamp(27px,4vw,42px);line-height:1.5;margin:5px 0 8px}.rule{border:0;border-top:2px solid var(--ink);margin:13px 0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border:1px solid var(--line);padding:15px;min-width:0}.card h3{margin:5px 0}.tag{display:inline-block;background:var(--mint);color:#245044;padding:2px 9px;border-radius:20px;font-size:12px}
+button,.btn{cursor:pointer;font:inherit}.primary{background:var(--green);color:white;border:0;border-radius:7px;padding:10px 17px}.secondary{background:#f4ead2;color:#4c3b1c;border:1px solid #d8c28f;border-radius:7px;padding:9px 14px}
+label{display:block;font-weight:bold;margin:12px 0 4px}input,textarea,select{width:100%;font:inherit;border:1px solid #c9c2b3;border-radius:6px;padding:10px;background:white;color:var(--ink)}textarea{min-height:150px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{background:#fff;padding:18px;border:1px dashed #b8ad98;white-space:pre-wrap;min-height:100px}
+.magazine-cover{border-top:5px solid var(--green);padding-top:12px}.magazine-cover h2{font-family:Georgia,Tahoma,serif;font-size:28px;margin:3px 0}.magazine-cover p{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}.quiz-choice{display:block;width:100%;text-align:right;background:white;border:1px solid var(--line);border-radius:7px;padding:10px;margin:8px 0}.quiz-choice:hover{border-color:var(--green);background:var(--mint)}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+@media(max-width:650px){.columns,.formgrid{grid-template-columns:1fr}.brand{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div><div class="kicker" style="color:#e8d39f">روزنامه و مجله اینترنتی</div><h1>مجله‌ساز</h1><small>ایده‌هایت را به مجله تبدیل کن</small></div><div>شمارهٔ ویژه ✦</div></div>
+ <nav>
+  <button class="active" data-page="home">صفحهٔ اصلی</button>
+  <button data-page="create">ساخت مجله</button>
+  <button data-page="library">دیدن مجله‌ها</button>
+  <button data-page="games">بازی‌های مجله‌ای</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="paper">
+  <div class="kicker">ویژه‌نامهٔ امروز</div><h2 class="headline">یک ایده، یک صفحه، یک دنیای تازه!</h2>
+  <hr class="rule">
+  <div class="columns">
+   <article class="card"><span class="tag">سردبیر کوچک</span><h3>مجلهٔ خودت را بساز</h3><p>موضوع انتخاب کن، تیتر بنویس و نوشته‌ات را به کتابخانهٔ مجله‌ها اضافه کن.</p><button class="primary" data-go="create">شروع ساخت مجله</button></article>
+   <article class="card"><span class="tag">سرگرمی و یادگیری</span><h3>بازی‌های علمی</h3><p>با چند پرسش کوتاه، دانسته‌هایت را امتحان کن.</p><button class="secondary" data-go="games">رفتن به بازی‌ها</button></article>
+  </div>
+ </div>
+ <div class="paper"><div class="kicker">آخرین نوشته‌ها</div><h2>تازه‌های مجله‌ساز</h2><div id="latest" class="columns"></div></div>
+</section>
+<section id="create" class="page">
+ <div class="paper"><div class="kicker">اتاق تحریریه</div><h2 class="headline">ساخت یک مجلهٔ تازه</h2><p>عنوان و موضوع را وارد کن و متن مجله‌ات را بنویس.</p>
+ <form id="magForm">
+  <div class="formgrid"><div><label for="title">عنوان مجله</label><input id="title" required maxlength="70" placeholder="مثلاً شگفتی‌های فضا"></div>
+  <div><label for="category">موضوع</label><select id="category"><option>علمی</option><option>فوتبال</option><option>داستان</option><option>هنر و سرگرمی</option><option>طبیعت</option><option>آزاد</option></select></div></div>
+  <label for="subtitle">زیرعنوان کوتاه</label><input id="subtitle" maxlength="120" placeholder="در یک جمله دربارهٔ مجله بگو">
+  <label for="body">متن مجله</label><textarea id="body" required placeholder="اینجا بنویس..."></textarea>
+  <label for="photo">تصویر جلد (اختیاری)</label><input id="photo" type="file" accept="image/*">
+  <p style="font-size:12px;color:var(--muted)">نکته: مجله‌ها در همین مرورگر ذخیره می‌شوند. اگر داده‌های مرورگر پاک شوند، ممکن است نوشته‌ها از بین بروند.</p>
+  <button class="primary" type="submit">ذخیرهٔ مجله</button> <button class="secondary" type="reset">پاک کردن فرم</button>
+ </form></div>
+</section>
+<section id="library" class="page">
+ <div class="paper"><div class="kicker">کتابخانهٔ تحریریه</div><h2 class="headline">مجله‌های منتشرشده</h2><div id="magazines" class="columns"></div></div>
+ <div id="reader" class="paper" hidden></div>
+</section>
+<section id="games" class="page">
+ <div class="paper"><div class="kicker">بخش سرگرمی</div><h2 class="headline">آزمایشگاه پرسش‌های علمی</h2><p>به هر پرسش پاسخ بده و امتیازت را ببین.</p><div id="quiz"></div></div>
+</section>
+</main>
+<footer>مجله‌ساز · ساخته‌شده برای ایده‌های خلاقانهٔ تو</footer>
+<script>
+const KEY='majalesaz_magazines_v1';
+let magazines=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(magazines))}
+function show(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='library')renderLibrary();if(page==='home')renderLatest();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(m,i){return `<article class="card magazine-cover">${m.photo?`<img src="${m.photo}" alt="جلد مجله" style="width:100%;max-height:180px;object-fit:cover">`:''}<span class="tag">${escapeHTML(m.category)}</span><h2>${escapeHTML(m.title)}</h2><p>${escapeHTML(m.subtitle||'')}</p><button class="secondary" onclick="readMagazine(${i})">خواندن مجله</button></article>`}
+function renderLibrary(){ $('magazines').innerHTML=magazines.length?magazines.map(card).join(''):'<div class="empty">هنوز مجله‌ای نساخته‌ای. اولین مجله را بساز!</div>'; }
+function renderLatest(){ $('latest').innerHTML=magazines.length?magazines.slice(-2).reverse().map((m)=>`<article class="card"><span class="tag">${escapeHTML(m.category)}</span><h3>${escapeHTML(m.title)}</h3><p>${escapeHTML(m.subtitle||'')}</p></article>`).join(''):'<div class="empty">هنوز نوشته‌ای اینجا نیست؛ اولین مجله را تو بساز.</div>'; }
+window.readMagazine=function(i){const m=magazines[i];$('reader').hidden=false;$('reader').innerHTML=`<button class="secondary" onclick="document.getElementById('reader').hidden=true">بستن</button><div class="magazine-cover">${m.photo?`<img src="${m.photo}" style="width:100%;max-height:300px;object-fit:cover">`:''}<span class="tag">${escapeHTML(m.category)}</span><h2 class="headline">${escapeHTML(m.title)}</h2><p>${escapeHTML(m.subtitle||'')}</p><hr class="rule"><div style="white-space:pre-wrap;line-height:2.2">${escapeHTML(m.body)}</div></div>`;$('reader').scrollIntoView({behavior:'smooth'});}
+$('magForm').addEventListener('submit',async e=>{e.preventDefault();let photo='';const f=$('photo').files[0];if(f){if(f.size>900000){alert('لطفاً تصویری کوچک‌تر از ۹۰۰ کیلوبایت انتخاب کن.');return}photo=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+magazines.push({title:$('title').value.trim(),category:$('category').value,subtitle:$('subtitle').value.trim(),body:$('body').value.trim(),photo,date:new Date().toISOString()});save();e.target.reset();alert('مجله‌ات ذخیره شد!');show('library');});
+const questions=[
+ {q:'کدام سیاره به سیارهٔ سرخ معروف است؟',a:['مریخ','زهره','مشتری'],c:0,why:'وجود اکسید آهن در سطح مریخ باعث رنگ سرخ آن می‌شود.'},
+ {q:'گیاهان برای غذاسازی بیشتر از چه چیزی استفاده می‌کنند؟',a:['نور خورشید','صدای باران','خاک به‌تنهایی'],c:0,why:'گیاهان با کمک نور خورشید فتوسنتز می‌کنند.'},
+ {q:'کدام اندام خون را در بدن به گردش درمی‌آورد؟',a:['معده','قلب','ریه'],c:1,why:'قلب با پمپاژ خون آن را در بدن به گردش درمی‌آورد.'},
+ {q:'آب در دمای معمولی اتاق معمولاً چه حالتی دارد؟',a:['جامد','مایع','گاز'],c:1,why:'آب در شرایط معمول اتاق مایع است.'}
+];let qi=0,score=0;
+function renderQuiz(){if(qi>=questions.length){$('quiz').innerHTML=`<h3>آفرین! بازی تمام شد.</h3><p>امتیاز تو: ${score} از ${questions.length}</p><button class="primary" onclick="restartQuiz()">دوباره بازی کن</button>`;return}let q=questions[qi];$('quiz').innerHTML=`<p><b>پرسش ${qi+1} از ${questions.length}</b></p><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="quiz-choice" onclick="answer(${i})">${'الفبج'[i]}) ${a}</button>`).join('')}<p id="feedback"></p>`}
+window.answer=function(i){let q=questions[qi];document.querySelectorAll('.quiz-choice').forEach(b=>b.disabled=true);if(i===q.c){score++;$('feedback').textContent='درست گفتی! '+q.why}else{$('feedback').textContent='این بار درست نبود. پاسخ صحیح: '+q.a[q.c]+'. '+q.why}$('feedback').innerHTML+=' <button class="primary" onclick="nextQuestion()">بعدی</button>'}
+window.nextQuestion=function(){qi++;renderQuiz()};window.restartQuiz=function(){qi=0;score=0;renderQuiz()};renderQuiz();renderLatest();
+</script>
+</body></html>
